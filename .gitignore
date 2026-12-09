@@ -1,0 +1,4 @@
+# the active quest is scratch space; save it with ./q save
+/playground/src/main.rs
+/target/
+/.stash/

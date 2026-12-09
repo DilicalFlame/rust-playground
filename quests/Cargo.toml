@@ -1,0 +1,12 @@
+# Every cleared drill and quest is one binary in src/bin/<rank>-<id>.rs.
+[package]
+name = "quests"
+version = "0.0.0"
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+hunter.workspace = true
+
+[lints]
+workspace = true

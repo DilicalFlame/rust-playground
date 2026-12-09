@@ -1,0 +1,19 @@
+# The hunter workspace: one repository for every quest of the Rust roadmap.
+[workspace]
+resolver = "3"
+members = ["playground", "quests", "hunter", "projects/*"]
+exclude = ["projects/rustlings"]
+
+[workspace.package]
+edition = "2024"
+publish = false
+
+# Add a crate to every quest at once with: ./q add <crate>
+[workspace.dependencies]
+hunter = { path = "hunter" }
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
