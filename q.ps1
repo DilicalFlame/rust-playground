@@ -54,13 +54,14 @@ function Get-Brief([string] $Id) {  # the quest brief from system.py show, or no
     if (-not $system -or -not (Test-Path -LiteralPath $system)) { return }
     $python = Get-Command py, python3, python -CommandType Application -ErrorAction Ignore | Select-Object -First 1
     if (-not $python) { return }
-    $saved = $env:NO_COLOR, $env:PYTHONUTF8
+    $saved = $env:NO_COLOR, $env:PYTHONUTF8, [Console]::OutputEncoding
     try {
         $env:NO_COLOR = '1'; $env:PYTHONUTF8 = '1'
+        [Console]::OutputEncoding = [Text.Encoding]::UTF8  # else python's UTF-8 is decoded as the OEM code page
         & $python $system show $RoadmapId $Id 2>$null
     } catch {
     } finally {
-        $env:NO_COLOR, $env:PYTHONUTF8 = $saved
+        $env:NO_COLOR, $env:PYTHONUTF8, [Console]::OutputEncoding = $saved
     }
 }
 
